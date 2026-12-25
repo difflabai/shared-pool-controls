@@ -27,7 +27,7 @@ Start the lab below, then click **Watch an example: docking**. Atlas reserves 4 
 
 ## Run the interactive lab
 
-Install Rust through rustup, Python 3, and optionally Node for JavaScript syntax checks. The repository selects Rust `1.98` and locks dependencies in `Cargo.lock`.
+Install Rust through rustup, Python 3, and optionally Node for JavaScript syntax checks. The repository selects Rust `1.100` and locks dependencies in `Cargo.lock`.
 
 ```sh
 cargo run -p pool-demo -- serve
