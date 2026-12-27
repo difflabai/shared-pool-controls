@@ -51,6 +51,8 @@ cargo run -p pool-demo -- trace risk
 
 The separate [`ui/live.html`](ui/live.html) is a static NEAR console: read any compatible deployed pool via RPC, preview an exact action, connect a wallet, and explicitly sign submission, dispatch, cancellation or reconciliation. It follows the trust-framework approval UI pattern: no held keys, text-only rendering of chain data, pinned wallet connector, explicit expected code hash before signing. No account is preselected. This signing path is implemented but not exercised against a public wallet/deployment by the automated suite.
 
+The [NEAR upgrade review](docs/upgrade-review.md) compares the released and candidate Wasm and includes an offline browser test of the pinned connector.
+
 ## Build and validate
 
 ```sh

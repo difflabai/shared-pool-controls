@@ -18,6 +18,8 @@ jobs:
           targets: wasm32-unknown-unknown
       - run: ./scripts/check.sh
       - run: ./scripts/sandbox.sh
+      - name: Check compiled contract method names
+        run: node scripts/check-exports.cjs
       - name: HTTP smoke
         run: |
           cargo build -p pool-demo --locked
