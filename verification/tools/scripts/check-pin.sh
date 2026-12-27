@@ -12,7 +12,8 @@
 # (verified_release_commit with identical_paths) is refused, so a status.toml
 # that still uses it cannot skip the check.
 #
-# usage: tools/scripts/check-pin.sh <project>
+# usage: tools/scripts/check-pin.sh <project> [tree]
+# The local replay supplies the reconstructed Git tree in place of HEAD.
 # Needs the submodule checked out and python3 >= 3.11 (tomllib).
 set -euo pipefail
 
@@ -20,7 +21,7 @@ project=${1:?usage: check-pin.sh <project>}
 root=$(cd "$(dirname "$0")/../.." && pwd)
 dir="$root/projects/$project"
 
-python3 -I - "$root" "$dir" <<'PY'
+python3 -I - "$root" "$dir" "${2:-HEAD}" <<'PY'
 import hashlib, posixpath, re, subprocess, sys, tomllib, pathlib
 root, d = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 st = tomllib.loads((d / "status.toml").read_text())
@@ -29,7 +30,7 @@ base = d / "source-mirror" / st["project"].get("upstream_path", "")
 fail = 0
 
 rel = (d / "source-mirror").relative_to(root)
-gitlink = subprocess.run(["git", "-C", str(root), "ls-tree", "HEAD", str(rel)],
+gitlink = subprocess.run(["git", "-C", str(root), "ls-tree", sys.argv[3], str(rel)],
                          capture_output=True, text=True, check=True).stdout.split()
 gitlink = gitlink[2] if len(gitlink) > 2 else "<none>"
 if gitlink != pin:
