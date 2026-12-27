@@ -34,10 +34,17 @@ for any different build and check the actual deployment separately.
 
 ```sh
 ./scripts/check.sh
+./scripts/compare-core.sh
 ./scripts/sandbox.sh
 node scripts/check-exports.cjs
 cargo test -p pool-sandbox --locked --test res1 -- --ignored
 ```
+
+The optional [core comparison](../scripts/compare-core.sh) regenerates the
+committed historical traces using the local `pool-core` and exercises the
+plain Rust harnesses. This checks the fixture loop changed for Clippy. The
+candidate reproduced all 216 traces and 39,627 read requests and passed
+33 plain tests. The comparison runs offline and leaves the archive unchanged.
 
 Matching method names cannot establish equivalent behavior. The archived
 [formalver evidence](https://github.com/difflabai/formalver/pull/32) targets

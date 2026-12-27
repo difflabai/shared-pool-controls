@@ -303,6 +303,26 @@ fn completion_envelope_prevents_overcommitting_incoming_capacity() {
 }
 
 #[test]
+fn station_keeps_two_docking_windows_for_each_ship() {
+    let cfg = fixtures::config("station").unwrap();
+    for (metric, label) in cfg.metrics[3..5]
+        .iter()
+        .zip(["Window 1 docking power", "Window 2 docking power"])
+    {
+        assert_eq!(metric.name, label);
+        assert_eq!(metric.unit, "MW");
+        assert_eq!(metric.max, 8);
+    }
+
+    assert_eq!(cfg.recipes.len(), 6);
+    let ships = ["atlas.test.near", "lyra.test.near", "vega.test.near"];
+    for (windows, actor) in cfg.recipes.chunks_exact(2).zip(ships) {
+        assert_eq!(windows[0].actor, actor);
+        assert_eq!(windows[1].actor, actor);
+    }
+}
+
+#[test]
 fn station_waits_without_spending_life_support_reserve() {
     let mut p = pool("station");
     submit(&mut p, 0, 4).unwrap();
