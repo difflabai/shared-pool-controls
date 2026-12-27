@@ -15,11 +15,11 @@
 
 Agents submit an owner-defined recipe and exact integer quantity. The core checks caller authority, freshness, prerequisites, resource bounds and `V(after) <= V(before)`, then atomically reserves the commitment. The execution adapter accepts calls only from the lock. Unknown outcomes retain reservations.
 
-**Status:** implemented prototype with Rust tests and NEAR sandbox integration tests. Not independently audited or deployed to a public network. This is v1.1.0. [Formal verification](https://github.com/difflabai/formalver/pull/32) of v1.1.0 (source revision `57b3f02`) covers Lean model proofs, TLA+ checks, Kani on the Rust core, and conformance traces. Verification found settlement/liveness and other findings in v1.0.0; v1.1.0 fixes them ([findings](docs/verification-findings.md), [changelog](CHANGELOG.md)). Credits, GPU jobs, physical delivery, and financial positions are synthetic. The risk coefficients are illustrative, not a production portfolio model.
+**Status:** implemented prototype with Rust tests and NEAR sandbox integration tests. Not independently audited or deployed to a public network. The [historical verification archive](verification/) covers v1.1.0 at `57b3f02` with near-sdk 5.29.1. Later dependency changes fall outside that scope. The archived results await independent specification review. Verification found settlement/liveness and other findings in v1.0.0; v1.1.0 fixes them ([findings](docs/verification-findings.md), [changelog](CHANGELOG.md)). Credits, GPU jobs, physical delivery, and financial positions are synthetic. The risk coefficients are illustrative, not a production portfolio model.
 
 ## Hackathon review path
 
-Submission details, category, team, and the matching formal verification are in [`nearhackathon.md`](nearhackathon.md).
+Submission details, category, team, and the historical verification results are in [`nearhackathon.md`](nearhackathon.md).
 
 Track: **AI Security & Defense**. The deliverable is an open-source contract that ecosystem teams can adapt and deploy for shared compute, delivery capacity, inventory, worker funding, and risk budgets. The explorer demonstrates those applications. See the [judge walkthrough](docs/judges-guide.md) for a 90-second demo script and a claim-to-evidence map.
 
@@ -57,6 +57,7 @@ The [NEAR upgrade review](docs/upgrade-review.md) compares the released and cand
 
 ```sh
 ./scripts/check.sh           # format, Rust tests, clippy, JS syntax
+./scripts/verify-snapshot.sh # optional historical v1.1.0 replay (see verification/README.md)
 ./scripts/build.sh           # both Wasm contracts and build provenance manifest
 ./scripts/sandbox.sh         # actual Wasm + asynchronous receipts in local NEAR
 python3 scripts/smoke.py     # local HTTP demo; start server first
@@ -91,4 +92,4 @@ Read the [API](docs/api.md), [state-machine specification](docs/spec.md), [updat
 - The adapter boundary is real in the sandbox. Real brokers, cloud providers or warehouses would need enforceable integrations with no alternate credentials/path around the gate.
 - The prototype uses no real escrow token. Hiring credits are accounting fixtures, not NEAR balances.
 
-The architecture follows [`difflabai/trust-framework`](https://github.com/difflabai/trust-framework/tree/249f932d84b91fbc6f82abd0668cac6c0503fc42/contracts/approval): a pure core and thin wrapper. Its proofs do **not** apply to this code. Dedicated [shared-pool formal verification](https://github.com/difflabai/formalver/pull/32) targets v1.1.0, with the contract source pinned at `57b3f02`: Lean proofs cover the model transcription, TLA+ checks a bounded model, Kani checks the Rust core, and conformance traces connect the models to the Rust core. Verification of v1.0.0 (pinned at `a4bb5c3`) reported high-severity settlement/liveness findings F-1 and F-2 (with F-2b), and lower-severity findings F-3 to F-6 and NT-F1 to NT-F4. v1.1.0 fixes all of them, F-4 only for a recipe whose actor is its executor (by the repository owner's decision, the owner may be a recipe's executor); see [docs/verification-findings.md](docs/verification-findings.md). The v1.1.0 verification checks those fixes. Changes to the contract or policy require review against the proof assumptions.
+The architecture follows [`difflabai/trust-framework`](https://github.com/difflabai/trust-framework/tree/249f932d84b91fbc6f82abd0668cac6c0503fc42/contracts/approval): a pure core and thin wrapper. Its proofs do **not** apply to this code. The [shared-pool verification work](https://github.com/difflabai/formalver/pull/32) targets the [pinned archive](verification/) at `57b3f02`. Lean proofs cover the model transcription, TLA+ checks a bounded model, Kani checks the Rust core, and conformance traces connect the models to the Rust core. Verification of v1.0.0 (pinned at `a4bb5c3`) reported high-severity settlement/liveness findings F-1 and F-2 (with F-2b), and lower-severity findings F-3 to F-6 and NT-F1 to NT-F4. v1.1.0 fixes all of them, F-4 only for a recipe whose actor is its executor (by the repository owner's decision, the owner may be a recipe's executor); see [docs/verification-findings.md](docs/verification-findings.md). The v1.1.0 verification checks those fixes. Changes to the contract or policy require review against the proof assumptions.

@@ -7,7 +7,7 @@ This repository is a submission to the **November 2026 NEAR Hackathon**.
 | **Category** | AI Security & Defense |
 | **Project** | Shared Pool Controls: an MIT-licensed Rust / NEAR contract that keeps independent agents' combined commitments to a shared resource within an owner-defined policy |
 | **Submission** | This repository, [difflabai/shared-pool-controls](https://github.com/difflabai/shared-pool-controls), together with its formal verification (below) |
-| **Formal verification** | **Part of this submission:** the matching verification of this contract in [difflabai/formalver PR #32](https://github.com/difflabai/formalver/pull/32), which verifies v1.1.0 (`57b3f02`) |
+| **Formal verification** | **Part of this submission:** historical verification results in [difflabai/formalver PR #32](https://github.com/difflabai/formalver/pull/32), covering v1.1.0 (`57b3f02`, near-sdk 5.29.1) |
 | **Live site** | [difflabai.github.io/shared-pool-controls](https://difflabai.github.io/shared-pool-controls/): a static replay of the scenarios, published from this repository with GitHub Pages |
 |**Post** |[Post with video](https://x.com/difflabai/status/2121739327755682137) |
 |**Plain Video**|[On Youtube](https://youtu.be/ty3DLq-3Xn0)|
