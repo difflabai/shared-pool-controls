@@ -314,11 +314,13 @@ fn station_keeps_two_docking_windows_for_each_ship() {
         assert_eq!(metric.max, 8);
     }
 
-    assert_eq!(cfg.recipes.len(), 6);
     let ships = ["atlas.test.near", "lyra.test.near", "vega.test.near"];
-    for (windows, actor) in cfg.recipes.chunks_exact(2).zip(ships) {
-        assert_eq!(windows[0].actor, actor);
-        assert_eq!(windows[1].actor, actor);
+    let (pairs, remainder) = cfg.recipes.as_chunks::<2>();
+    assert!(remainder.is_empty());
+    assert_eq!(pairs.len(), ships.len());
+    for ([first, second], actor) in pairs.iter().zip(ships) {
+        assert_eq!(first.actor, actor);
+        assert_eq!(second.actor, actor);
     }
 }
 
