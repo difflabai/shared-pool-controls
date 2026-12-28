@@ -71,9 +71,9 @@ pub fn config(name: &str) -> Result<Config, Error> {
             for m in &mut c.metrics {
                 m.unit = "MW".into();
             }
-            for i in 3..5 {
-                c.metrics[i].name = format!("Window {} docking power", i - 2);
-                c.metrics[i].max = 8;
+            for (i, m) in c.metrics[3..5].iter_mut().enumerate() {
+                m.name = format!("Window {} docking power", i + 1);
+                m.max = 8;
             }
         }
         "gpu" | "friday" => {

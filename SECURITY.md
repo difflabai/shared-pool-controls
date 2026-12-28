@@ -8,6 +8,6 @@ Attack surfaces intentionally limited: no agent-provided deltas, no arbitrary ex
 
 The local Rust server is a **simulator**: identities are selectable and independent-provider evidence is a button. It binds to 127.0.0.1, validates Host/Origin, requires JSON POST for API access, uses an allowlist for static files and caps requests. Do not reverse-proxy it publicly or use it as an authenticated production gateway.
 
-The static NEAR console requires explicit wallet signatures and expected code hash. Its CDN wallet connector uses the same commit and SRI pin as trust-framework's approval UI. A matching code hash does not prove deployment immutability. Public-chain policy/position data is visible; private portfolio operation is not implemented.
+The static NEAR console requires explicit wallet signatures and expected code hash. Its CDN wallet connector, near-connect 0.12.0, is pinned by commit and SRI hash. A matching code hash does not prove deployment immutability. Public-chain policy/position data is visible; private portfolio operation is not implemented.
 
 Report vulnerabilities through the repository's private security reporting mechanism if enabled, or contact the repository owner privately. Do not include private keys or live account credentials in issues.

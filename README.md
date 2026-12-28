@@ -27,7 +27,7 @@ Start the lab below, then click **Watch an example: docking**. Atlas reserves 4 
 
 ## Run the interactive lab
 
-Install Rust through rustup, Python 3, and optionally Node for JavaScript syntax checks. The repository selects Rust `1.98` and locks dependencies in `Cargo.lock`.
+Install Rust through rustup, Python 3, and optionally Node for JavaScript syntax checks. The repository selects Rust `1.100` and locks dependencies in `Cargo.lock`.
 
 ```sh
 cargo run -p pool-demo -- serve
@@ -50,6 +50,8 @@ cargo run -p pool-demo -- trace risk
 ```
 
 The separate [`ui/live.html`](ui/live.html) is a static NEAR console: read any compatible deployed pool via RPC, preview an exact action, connect a wallet, and explicitly sign submission, dispatch, cancellation or reconciliation. It follows the trust-framework approval UI pattern: no held keys, text-only rendering of chain data, pinned wallet connector, explicit expected code hash before signing. No account is preselected. This signing path is implemented but not exercised against a public wallet/deployment by the automated suite.
+
+The [NEAR upgrade review](docs/upgrade-review.md) compares the released and candidate Wasm and includes an offline browser test of the pinned connector.
 
 ## Build and validate
 
